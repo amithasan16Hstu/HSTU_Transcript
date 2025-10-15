@@ -1,0 +1,80 @@
+:root{
+  --nav-bg: rgba(15,22,32,.86);
+  --nav-bg-light: rgba(255,255,255,.96);
+  --border: rgba(255,255,255,.12);
+  --border-light:#e6eef5;
+  --text:#e9f1f7; --text-light:#0f1b28;
+  --primary:#3dd9b6; --accent:#8ab5ff;
+  --shadow:0 16px 36px rgba(0,0,0,.35);
+}
+html[data-theme="light"]{
+  --nav-bg: var(--nav-bg-light);
+  --border: var(--border-light);
+  --text: var(--text-light);
+  --shadow:0 12px 22px rgba(0,0,0,.08);
+}
+
+/* bar */
+.site-header{position:sticky;top:0;z-index:1000;backdrop-filter:blur(10px) saturate(120%)}
+.site-header .topbar{
+  width:min(1100px,92vw);margin:10px auto;padding:10px 14px;
+  background:var(--nav-bg);border:1px solid var(--border);
+  border-radius:14px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:10px;
+}
+
+/* brand */
+.brand{display:flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-weight:900}
+.brand .logo{width:22px;height:22px;object-fit:contain}
+
+/* links */
+.nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+.nav-link{
+  position:relative;padding:10px 12px;border-radius:10px;
+  color:var(--text);text-decoration:none;font-weight:800;
+}
+.nav-link::after{
+  content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--primary));
+  transform:scaleX(0);transform-origin:left;transition:transform .22s ease;
+}
+.nav-link:hover{color:#fff}
+.nav-link:hover::after{transform:scaleX(1)}
+.nav-link.active{background:var(--primary);color:#06291f}
+.nav-link.active::after{display:none}
+
+/* theme */
+.theme-btn{
+  width:38px;height:38px;border:1px solid var(--border);
+  border-radius:10px;background:transparent;color:var(--text);
+  display:inline-grid;place-items:center;cursor:pointer;margin-left:4px;
+}
+.theme-btn .moon{display:none}
+html[data-theme="light"] .theme-btn .sun{display:none}
+html[data-theme="light"] .theme-btn .moon{display:block}
+
+/* mobile */
+.nav-toggle{display:none;width:38px;height:38px;border:1px solid var(--border);border-radius:10px;background:transparent;cursor:pointer}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--text);margin:4px auto;border-radius:2px}
+@media (max-width:900px){ .nav-toggle{display:inline-flex;align-items:center;justify-content:center} .nav{display:none} }
+
+/* drawer */
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:.2s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer-inner{
+  position:absolute;right:0;top:0;height:100%;width:min(320px,82vw);
+  background:var(--nav-bg);border-left:1px solid var(--border);box-shadow:var(--shadow);
+  transform:translateX(102%);transition:.22s;
+}
+.drawer.open .drawer-inner{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid var(--border);color:var(--text)}
+.drawer-close{border:1px solid var(--border);background:transparent;border-radius:8px;color:var(--text);width:32px;height:32px;cursor:pointer}
+.dlink{display:block;color:var(--text);text-decoration:none;padding:12px 14px;border-bottom:1px solid var(--border);font-weight:800}
+.dlink:hover{background:rgba(255,255,255,.06)}
+.brand .brand-logo{
+  width:22px; height:22px; object-fit:contain; display:block; flex-shrink:0;
+}
+/* fallback: যদি কোথাও .logo গ্লোবালি বড় করে থাকে, সেটা নিস্ক্রিয় করতে */
+.site-header .brand .logo{
+  width:22px !important; height:22px !important; object-fit:contain;
+}

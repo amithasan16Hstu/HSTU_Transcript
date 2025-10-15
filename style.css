@@ -1,0 +1,30 @@
+:root { --primary:#0c6; --text:#111; --muted:#666; --bg:#fafafa; --border:#e5e5e5; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--text); background:var(--bg); }
+.container { max-width: 1000px; margin: 0 auto; padding: 16px; }
+.site-header { background:#fff; border-bottom:1px solid var(--border); position: sticky; top:0; z-index:10; }
+.site-header .brand { font-weight:700; margin-right: 16px; }
+.site-header nav a { margin-right: 12px; color: var(--text); text-decoration: none; }
+.site-header .container { display:flex; align-items:center; justify-content:space-between; }
+.site-footer { margin-top: 48px; border-top:1px solid var(--border); background:#fff; }
+.site-footer .container { padding: 24px 16px; }
+.hero { padding: 48px 0; }
+h1,h2,h3 { margin: 8px 0 12px; }
+.card { background:#fff; border:1px solid var(--border); padding:16px; border-radius: 12px; margin:16px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 12px; }
+label { display:block; font-weight:600; margin-bottom: 8px; }
+input, select { width: 100%; padding: 10px; border:1px solid var(--border); border-radius: 10px; font: inherit; }
+.btn { display:inline-block; padding:10px 16px; border-radius: 10px; background:var(--primary); color:#fff; border:none; cursor:pointer; text-decoration:none; }
+.btn.outline { background:#fff; color:var(--primary); border:1px solid var(--primary); }
+.btn.small { padding:6px 10px; }
+.alert.error { background:#ffe6e6; color:#b10000; padding:12px; border-radius:10px; margin:12px 0; }
+table { width:100%; border-collapse: collapse; background:#fff; border:1px solid var(--border); border-radius: 12px; overflow:hidden; }
+th, td { padding:10px; border-bottom:1px solid var(--border); text-align:left; }
+.kv { list-style:none; padding:0; }
+.kv li { margin: 6px 0; }
+.badge { padding: 2px 8px; border-radius: 999px; background:#eee; }
+.badge.pending { background:#f6f6f6; }
+.badge.approved { background:#e0ffe6; }
+.badge.rejected { background:#ffe0e0; }
+.badge.issued { background:#e6f0ff; }
+form.inline { display:inline-flex; gap:8px; align-items:center; }

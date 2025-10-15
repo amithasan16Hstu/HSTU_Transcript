@@ -1,0 +1,43 @@
+.chat-launcher{
+  position: fixed; right: 18px; bottom: 18px; z-index: 1200;
+  width: 54px; height: 54px; border-radius: 14px;
+  background: linear-gradient(180deg, #22c55e, #16a34a);
+  color: #fff; display:grid; place-items:center; cursor:pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  border: none; font-size: 22px;
+}
+.chat-badge{ position:absolute; top:-6px; right:-6px; background:#ef4444; color:#fff;
+  font-size:12px; padding:2px 6px; border-radius:999px; }
+
+.chat-panel{
+  position: fixed; right: 18px; bottom: 84px; z-index: 1200;
+  width: min(380px, 92vw); height: 520px;
+  background: var(--surface, #0f1620);
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  display: none; overflow: hidden;
+}
+.chat-panel.open{ display: block; }
+
+.chat-head{
+  height: 52px; display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding: 10px 12px; border-bottom:1px solid var(--border, rgba(255,255,255,.12));
+}
+.chat-title{ font-weight:700; display:flex; align-items:center; gap:8px }
+.chat-title .a{ width:26px; height:26px; border-radius:999px; background:#1f2937; display:grid; place-items:center; }
+.chat-close{ background:transparent; border:1px solid var(--border, rgba(255,255,255,.14)); color:var(--text,#e9f1f7);
+  width:32px; height:32px; border-radius:10px; cursor:pointer; }
+
+.chat-body{ height: calc(520px - 52px - 62px); overflow:auto; padding: 12px; display:flex; flex-direction:column; gap:6px; }
+.msg{ max-width: 80%; padding:8px 10px; border-radius:12px; font-size:14px; line-height:1.35; }
+.msg.me{ align-self:flex-end; background: rgba(34,197,94,.18); border:1px solid rgba(34,197,94,.28); }
+.msg.them{ align-self:flex-start; background: rgba(59,130,246,.16); border:1px solid rgba(59,130,246,.28); }
+.msg .ts{ display:block; opacity:.6; font-size:11px; margin-top:4px; }
+
+.chat-foot{
+  height: 62px; border-top:1px solid var(--border, rgba(255,255,255,.12));
+  display:flex; gap:8px; align-items:center; padding: 8px; background: rgba(255,255,255,.02);
+}
+.chat-input{ flex:1; height: 44px; border-radius:12px; border:1px solid var(--border, rgba(255,255,255,.16));
+  background: transparent; color:var(--text,#e9f1f7); padding:0 12px; }
+.chat-send{ width: 44px; height: 44px; border-radius:12px; border:none; background:#22c55e; color:#fff; cursor:pointer; }

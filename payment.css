@@ -1,0 +1,67 @@
+:root{
+  --bg:#0b0f14; --card:#0f1620; --muted:#9fb0c0; --text:#e9f1f7; --primary:#3dd9b6; --primary-weak:#1b2c2a;
+  --accent:#8ab5ff; --danger:#ff7b7b; --border:rgba(255,255,255,.08); --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.pay-wrap{color:var(--text);}
+.pay-hero{background:linear-gradient(180deg, #0b0f14 0%, #0d141d 100%);padding:20px 18px;border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow);}
+.pay-hero h2{margin:0 0 6px;font-size:24px;}
+.pay-hero p{margin:4px 0;color:var(--muted);}
+.pay-grid{display:grid;gap:16px;grid-template-columns: repeat(auto-fit,minmax(280px,1fr));margin-top:16px;}
+.method-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);position:relative;transition:.2s transform,.2s border-color;}
+.method-card:hover{transform:translateY(-2px);border-color:#2b3a4a;}
+.method-card h3{margin:4px 0 10px;font-size:18px;}
+.method-card .desc{color:var(--muted);font-size:14px;margin:0 0 12px;}
+.btn-primary{background:var(--primary);color:#06291f;border:none;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+.btn-secondary{background:transparent;border:1px solid var(--border);color:var(--text);border-radius:12px;padding:10px 14px;cursor:pointer}
+.btn-block{width:100%}
+.btn-disabled{opacity:.5;pointer-events:none}
+.inline-hint{color:var(--muted);font-size:13px;margin-top:8px}
+.provider-row{display:flex;gap:10px;flex-wrap:wrap}
+.provider-chip{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--border);cursor:pointer;transition:.2s background,.2s border-color}
+.provider-chip input{display:none}
+.provider-chip svg{height:16px;width:16px}
+.provider-chip.active{border-color:var(--primary);background:var(--primary-weak)}
+.input{background:#0c131b;border:1px solid var(--border);color:var(--text);border-radius:12px;padding:12px 12px;font:inherit;width:100%}
+.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(138,181,255,.15)}
+.input-row{display:grid;grid-template-columns:1fr auto;gap:10px}
+.help{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#13202c;border:1px solid var(--border);color:var(--muted);font-size:12px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.stepper{display:flex;gap:8px;margin:12px 0}
+.step{flex:1;height:6px;background:#13202c;border-radius:999px;overflow:hidden}
+.step > span{display:block;height:100%;width:0;background:var(--primary);transition:width .4s}
+.step.active > span{width:100%}
+.otp-wrap{display:flex;gap:10px;margin:12px 0}
+.otp-wrap input{width:44px;height:48px;text-align:center;font-size:22px;border-radius:12px;border:1px solid var(--border);background:#0c131b;color:var(--text)}
+.otp-timer{color:var(--muted);font-size:14px;margin-top:6px}
+@media (max-width:520px){ .otp-wrap input{width:38px;height:44px} }
+/* Provider logos */
+.brand-ico{width:18px;height:18px;display:inline-block;vertical-align:middle;border-radius:4px}
+.provider-chip .brand-ico{margin-right:8px}
+.brand-ico.sm{width:16px;height:16px;margin-right:6px}
+/* ===== Success Icon + Confetti ===== */
+.confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:99}
+
+.success-icon{width:96px;height:96px;border-radius:50%;
+  margin:8px auto 2px;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 40%, rgba(61,217,182,.20), rgba(255,255,255,0));
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.35));
+}
+.success-icon svg{width:100%;height:100%}
+.success-icon .circle{fill:rgba(61,217,182,.10);stroke:#3dd9b6;stroke-width:6;
+  transform-origin:50% 50%;animation:icon-pop .55s ease-out}
+.success-icon .check{fill:none;stroke:#e9f1f7;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:48;stroke-dashoffset:48;animation:check-draw .7s .15s ease-out forwards}
+.success-icon .spark{fill:#8ab5ff;opacity:.0;animation:spark-pop .8s .35s ease-out forwards}
+.success-icon .s2{fill:#ffb868}
+.success-icon .s3{fill:#69e087}
+.success-icon .s4{fill:#ff7b7b}
+
+@keyframes check-draw { to { stroke-dashoffset: 0; } }
+@keyframes icon-pop { 0%{transform:scale(.6)} 60%{transform:scale(1.08)} 100%{transform:scale(1)} }
+@keyframes spark-pop { 0%{transform:scale(.4);opacity:0} 100%{transform:scale(1);opacity:.9} }
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce){
+  .success-icon .circle,.success-icon .check,.success-icon .spark{animation:none}
+}
+
